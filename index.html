@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Check-in | InterBiz Consulting</title>
+<meta name="description" content="Share your experience with InterBiz Consulting and book an optional check-in call with our CEO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#102355; --blue:#2168E2; --green:#30EC4B;
+  --ink:#1b2333; --muted:#5b6478; --line:#e4e9f2; --soft:#f5f8fd; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:16px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* Header */
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:38px;height:38px}
+.logo-text b{display:block;font-size:20px;font-weight:800;letter-spacing:.06em;color:var(--blue);line-height:1}
+.logo-text span{display:block;font-size:10.5px;color:var(--navy);font-weight:600;margin-top:3px}
+.nav-cta{background:var(--navy);color:#fff;font-weight:600;font-size:14px;padding:10px 18px;border-radius:8px;transition:background .2s}
+.nav-cta:hover{background:var(--blue)}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#163a8a 60%,var(--blue) 100%);color:#fff;padding:72px 0 120px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-80px;width:420px;height:420px;border:56px solid rgba(48,236,75,.16);border-radius:50%}
+.hero .wrap{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--green);display:block}
+.hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.1;font-weight:800;max-width:760px;margin:20px 0 16px;text-wrap:balance}
+.hero p{font-size:18px;max-width:640px;color:#dce5f7}
+.hero-meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px;font-size:14px;color:#c8d4ee}
+.hero-meta strong{color:#fff;font-size:15px;display:block}
+
+/* Survey section */
+.survey-band{margin-top:-80px;padding-bottom:72px;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px rgba(16,35,85,.12)}
+.survey-card{padding:28px}
+.survey-card h2{font-size:22px;font-weight:700;color:var(--navy)}
+.survey-card .sub{color:var(--muted);font-size:15px;margin:4px 0 20px}
+.frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.frame iframe{display:block;border:0}
+
+aside .card{padding:26px;margin-bottom:20px}
+aside h3{font-size:17px;font-weight:700;color:var(--navy);margin-bottom:16px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-left:44px;margin-bottom:18px;font-size:14.5px;color:var(--muted)}
+.steps li:last-child{margin-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--soft);border:1px solid var(--line);color:var(--blue);font-weight:700;font-size:13px;display:grid;place-items:center}
+.steps b{display:block;color:var(--ink);font-size:15px}
+.ceo{background:var(--navy)!important;color:#fff;border:0!important}
+.ceo h3{color:#fff}
+.ceo p{font-size:14.5px;color:#c8d4ee}
+.ceo .tag{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:600;color:var(--navy);background:var(--green);padding:5px 12px;border-radius:999px}
+.privacy{font-size:13px;color:var(--muted);display:flex;gap:10px}
+.privacy svg{flex:none;margin-top:2px}
+
+/* Trust strip */
+.trust{background:var(--soft);border-top:1px solid var(--line);padding:48px 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:center}
+.stats b{display:block;font-size:30px;font-weight:800;color:var(--blue)}
+.stats span{font-size:14px;color:var(--muted)}
+
+footer{background:var(--navy);color:#aebbd8;font-size:13.5px;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#fff;font-weight:600}
+.demo-note{font-size:12px;text-align:center;color:var(--muted);padding:10px 0;background:#fff8e1;border-bottom:1px solid #f3e2a9}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .hero{padding:48px 0 100px}
+  .survey-card{padding:18px}
+  .nav-cta{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-note">Demo page for internal review. Not yet live on interbizconsulting.com.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="https://www.interbizconsulting.com" target="_blank" rel="noopener">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M4 6 L18 20 L4 34" fill="none" stroke="#30EC4B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="20" y="27" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17" fill="#2168E2">iB</text>
+      </svg>
+      <div class="logo-text">
+        <b>INTERBIZ</b>
+        <span>Process &bull; Technology &bull; Outsourcing</span>
+      </div>
+    </a>
+    <a class="nav-cta" href="https://www.interbizconsulting.com" target="_blank" rel="noopener">Visit InterBiz</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="pill"><i></i>Client Check-in 2026</span>
+    <h1>Your feedback shapes how we deliver for you in 2027</h1>
+    <p>Tell us what is working, what isn't, and where your business is heading next. It takes about two minutes, and every response is read by our leadership team.</p>
+    <div class="hero-meta">
+      <div><strong>~2 minutes</strong>3 short questions</div>
+      <div><strong>Optional</strong>Check-in call with our CEO</div>
+      <div><strong>Confidential</strong>Used only to improve your service</div>
+    </div>
+  </div>
+</section>
+
+<section class="survey-band">
+  <div class="wrap grid">
+    <div class="card survey-card">
+      <h2>Share your experience</h2>
+      <p class="sub">Choose "Yes" on the last question to book a time with Pankaj directly.</p>
+      <div class="frame">
+        <iframe src="https://survey.zohopublic.in/zs/pfBwlO" frameborder="0" style="height:700px;width:100%;" marginwidth="0" marginheight="0" scrolling="auto" allow="geolocation" title="InterBiz Client Check-in Survey"></iframe>
+      </div>
+    </div>
+
+    <aside>
+      <div class="card">
+        <h3>What happens next</h3>
+        <ol class="steps">
+          <li><b>You share feedback</b>Your answers go straight to our leadership team.</li>
+          <li><b>Book a call if you'd like</b>Pick a time on Pankaj's calendar. No sales pitch, just a conversation.</li>
+          <li><b>We act on it</b>We follow up with clear next steps for your account.</li>
+        </ol>
+      </div>
+      <div class="card ceo">
+        <h3>A word from our CEO</h3>
+        <p>"Long-term partnerships are built on honest conversations. I'd value hearing directly how we're doing and what you need from us next year."</p>
+        <span class="tag">Pankaj, CEO, InterBiz</span>
+      </div>
+      <p class="privacy">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2168E2" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Your responses are kept confidential and are never shared outside InterBiz.
+      </p>
+    </aside>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap stats">
+    <div><b>20+</b><span>Years of delivery experience</span></div>
+    <div><b>150+</b><span>In-house engineers</span></div>
+    <div><b>Microsoft</b><span>Solutions Partner</span></div>
+    <div><b>Phoenix &amp; Dallas</b><span>US offices</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 InterBiz Consulting. Tempe, AZ &middot; Dallas, TX</span>
+    <a href="https://www.interbizconsulting.com" target="_blank" rel="noopener">www.interbizconsulting.com</a>
+  </div>
+</footer>
+
+</body>
+</html>
